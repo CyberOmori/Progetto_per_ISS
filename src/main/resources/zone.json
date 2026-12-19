@@ -1,0 +1,29 @@
+[
+  {
+    "nome": "Navicella",
+    "descrizione": "Il relitto della navicella, mezzo sepolto nella sabbia rossa. Le paratie sono annerite e il modulo di comunicazione è danneggiato.",
+    "collegamenti": ["Foresta"],
+    "oggetti": [
+      { "nome": "Cassetta degli attrezzi", "descrizione": "Una cassetta di metallo con chiavi inglesi, un saldatore e un po' di cavi." },
+      { "nome": "Razione di emergenza", "descrizione": "Una razione sigillata: basta per un pasto." }
+    ]
+  },
+  {
+    "nome": "Foresta",
+    "descrizione": "Una fitta foresta di alberi dalle foglie rosso scuro. L'aria è umida e si sente un fruscio continuo.",
+    "collegamenti": ["Navicella", "Cava"],
+    "oggetti": [
+      { "nome": "Frutti rossi", "descrizione": "Frutti morbidi e dolci, simili a bacche. Sembrano commestibili." },
+      { "nome": "Radice commestibile", "descrizione": "Una radice farinosa che gli alberi lasciano affiorare dal terreno." }
+    ]
+  },
+  {
+    "nome": "Cava",
+    "descrizione": "Una cava scavata nella roccia, con pareti di minerali che brillano nel buio. Il passaggio è stretto.",
+    "collegamenti": ["Foresta"],
+    "oggetti": [
+      { "nome": "Cristallo", "descrizione": "Un cristallo trasparente che riflette la luce in mille sfumature." },
+      { "nome": "Minerale di ferro", "descrizione": "Un sasso pesante e scuro, ricco di ferro." }
+    ]
+  }
+]
