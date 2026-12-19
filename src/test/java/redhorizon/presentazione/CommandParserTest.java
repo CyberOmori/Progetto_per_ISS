@@ -6,18 +6,12 @@ import redhorizon.logica.Comando;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Testiamo i vari casi per il CommandParser, cercando di prendere più "casi limiti" possibili.
- * I metodi dei test utilizzano nomi mnemonici e descrittivi cosi da rendere chiaro il caso specificoss
- */
-
 class CommandParserTest {
 
     private CommandParser parser;
 
     @BeforeEach
-    void prepara()
-    {
+    void prepara() {
         parser = new CommandParser();
     }
 
@@ -29,28 +23,24 @@ class CommandParserTest {
     }
 
     @Test
-    void ilNomeDelComandoIgnoraLeMaiuscole()
-    {
+    void ilNomeDelComandoIgnoraLeMaiuscole() {
         assertEquals("muoviti", parser.interpreta("MUOVITI Foresta").getNome());
     }
 
     @Test
-    void gliSpaziInPiuVengonoIgnorati()
-    {
+    void gliSpaziInPiuVengonoIgnorati() {
         Comando comando = parser.interpreta("   raccogli    Frutti rossi  ");
         assertEquals("raccogli", comando.getNome());
         assertEquals("Frutti rossi", comando.getArgomento());
     }
 
     @Test
-    void lArgomentoPuoAvereUnNomeConPiuParole()
-    {
+    void lArgomentoPuoAvereUnNomeConPiuParole() {
         assertEquals("Razione di emergenza", parser.interpreta("raccogli Razione di emergenza").getArgomento());
     }
 
     @Test
-    void esaminaSenzaArgomentoEValido()
-    {
+    void esaminaSenzaArgomentoEValido() {
         Comando comando = parser.interpreta("esamina");
         assertEquals("esamina", comando.getNome());
         assertFalse(comando.haArgomento());
@@ -67,31 +57,27 @@ class CommandParserTest {
     }
 
     @Test
-    void comandoVuotoLanciaEccezione()
-    {
+    void comandoVuotoLanciaEccezione() {
         assertThrows(IllegalArgumentException.class, () -> parser.interpreta("   "));
         assertThrows(IllegalArgumentException.class, () -> parser.interpreta(null));
     }
 
     @Test
-    void comandoSconosciutoLanciaEccezione()
-    {
+    void comandoSconosciutoLanciaEccezione() {
         IllegalArgumentException errore = assertThrows(IllegalArgumentException.class,
                 () -> parser.interpreta("vola Foresta"));
         assertTrue(errore.getMessage().contains("Comando non riconosciuto"));
     }
 
     @Test
-    void muovitiSenzaArgomentoLanciaEccezione()
-    {
+    void muovitiSenzaArgomentoLanciaEccezione() {
         IllegalArgumentException errore = assertThrows(IllegalArgumentException.class,
                 () -> parser.interpreta("muoviti"));
         assertTrue(errore.getMessage().contains("vuole un argomento"));
     }
 
     @Test
-    void raccogliSenzaArgomentoLanciaEccezione()
-    {
+    void raccogliSenzaArgomentoLanciaEccezione() {
         assertThrows(IllegalArgumentException.class, () -> parser.interpreta("raccogli"));
     }
 }

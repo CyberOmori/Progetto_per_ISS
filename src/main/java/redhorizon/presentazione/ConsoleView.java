@@ -6,10 +6,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 /**
- * Gestisce l'interazione con il giocatore tramite il  terminale.
- * Permette di leggere gli input e mostrare messaggi a schermo.
+ * La vista a terminale: legge quello che scrive il giocatore e mostra i messaggi.
+ * Ha anche un costruttore con ingresso e uscita personalizzati, così nei test
+ * possiamo "scrivere" i comandi e leggere le risposte senza usare la tastiera.
  */
-
 public class ConsoleView {
 
     private final Scanner scanner;
@@ -24,7 +24,7 @@ public class ConsoleView {
         this.uscita = uscita;
     }
 
-    //Legge una riga. Restituisce NULL se l'input è finito
+    /** Legge una riga. Restituisce null se l'input è finito. */
     public String leggiInput() {
         if (!scanner.hasNextLine()) {
             return null;
@@ -32,13 +32,13 @@ public class ConsoleView {
         return scanner.nextLine();
     }
 
-    //Mostra una domanda e legge la risposta
+    /** Mostra una domanda (senza andare a capo) e legge la risposta. */
     public String chiedi(String domanda) {
         uscita.print(domanda);
         return leggiInput();
     }
 
-    //Mostra un messaggio e va a capo
+    /** Mostra un messaggio e va a capo. */
     public void mostra(String testo) {
         uscita.println(testo);
     }

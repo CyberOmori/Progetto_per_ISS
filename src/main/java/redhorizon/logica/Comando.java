@@ -1,11 +1,10 @@
 package redhorizon.logica;
 
 /**
- * Un comando scritto dal giocatore viene diviso in "nome" e "argomento".
- * Esempio: "muoviti foresta" diventa nome = "muoviti" e argomento = "Foresta".
- * Se il comando non ha argomento (per esempio "esci"), l'argomento è automaticamente una stringa vuota.
+ * Un comando scritto dal giocatore, già diviso in nome e argomento.
+ * Esempio: "muoviti Foresta" diventa nome = "muoviti", argomento = "Foresta".
+ * Se il comando non ha argomento (per esempio "esci"), l'argomento è una stringa vuota.
  */
-
 public class Comando {
 
     private final String nome;
