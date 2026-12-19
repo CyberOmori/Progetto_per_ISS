@@ -1,0 +1,12 @@
+# File generati da Maven
+target/
+
+# File degli editor
+.idea/
+*.iml
+.vscode/
+out/
+
+# File di sistema
+.DS_Store
+Thumbs.db
