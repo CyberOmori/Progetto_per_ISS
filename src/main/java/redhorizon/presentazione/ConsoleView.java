@@ -7,8 +7,7 @@ import java.util.Scanner;
 
 /**
  * La vista a terminale: legge quello che scrive il giocatore e mostra i messaggi.
- * Ha anche un costruttore con ingresso e uscita personalizzati, così nei test
- * possiamo "scrivere" i comandi e leggere le risposte senza usare la tastiera.
+ * Ha anche un costruttore con ingresso e uscita personalizzati, così nei test possiamo "scrivere" i comandi e leggere le risposte senza usare la tastiera.
  */
 public class ConsoleView 
 {
@@ -27,7 +26,7 @@ public class ConsoleView
         this.uscita = uscita;
     }
 
-    /** Legge una riga. Restituisce null se l'input è finito. */
+    //Legge una riga. Restituisce NULL se l'input è finito
     public String leggiInput() 
     {
         if (!scanner.hasNextLine()) 
@@ -37,14 +36,14 @@ public class ConsoleView
         return scanner.nextLine();
     }
 
-    /** Mostra una domanda (senza andare a capo) e legge la risposta. */
+    //Mostra una domanda (senza andare a capo) e legge la risposta
     public String chiedi(String domanda) 
     {
         uscita.print(domanda);
         return leggiInput();
     }
 
-    /** Mostra un messaggio e va a capo. */
+    //Mostra un messaggio e va a capo
     public void mostra(String testo) 
     {
         uscita.println(testo);
