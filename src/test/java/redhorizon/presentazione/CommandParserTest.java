@@ -6,6 +6,11 @@ import redhorizon.logica.Comando;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Testiamo i vari casi per il CommandParser, cercando di prendere più "casi limiti" possibili.
+ * I metodi dei test utilizzano nomi mnemonici e descrittivi cosi da rendere chiaro il caso specifico
+ */
+
 class CommandParserTest {
 
     private CommandParser parser;
