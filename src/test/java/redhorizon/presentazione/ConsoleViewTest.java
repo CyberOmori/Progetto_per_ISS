@@ -9,29 +9,38 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ConsoleViewTest {
+class ConsoleViewTest
+{
 
-    private ConsoleView creaVista(String inputDellUtente, ByteArrayOutputStream uscita) {
+    //Crea una vista simulando la console per i test
+    private ConsoleView creaVista(String inputDellUtente, ByteArrayOutputStream uscita)
+    {
         return new ConsoleView(
                 new ByteArrayInputStream(inputDellUtente.getBytes(StandardCharsets.UTF_8)),
                 new PrintStream(uscita, true, StandardCharsets.UTF_8));
     }
 
     @Test
-    void leggiInputLeggeUnaRigaAllaVolta() {
+    //Verifica che venga letta una riga alla volta
+    void leggiInputLeggeUnaRigaAllaVolta()
+    {
         ConsoleView vista = creaVista("prima\nseconda\n", new ByteArrayOutputStream());
         assertEquals("prima", vista.leggiInput());
         assertEquals("seconda", vista.leggiInput());
     }
 
     @Test
-    void quandoLInputFinisceLeggiInputRestituisceNull() {
+    //Verifica che venga restituito NULL quando non ci sono più dati da leggere
+    void quandoLInputFinisceLeggiInputRestituisceNull()
+    {
         ConsoleView vista = creaVista("", new ByteArrayOutputStream());
         assertNull(vista.leggiInput());
     }
 
     @Test
-    void mostraScriveIlTestoEVaACapo() {
+    //Verifica che il testo venga stampato correttamente a capo
+    void mostraScriveIlTestoEVaACapo()
+    {
         ByteArrayOutputStream uscita = new ByteArrayOutputStream();
         ConsoleView vista = creaVista("", uscita);
         vista.mostra("Ciao");
@@ -39,7 +48,9 @@ class ConsoleViewTest {
     }
 
     @Test
-    void chiediMostraLaDomandaELeggeLaRisposta() {
+    //Verifica che venga mostrata la domanda e restituita la risposta dell'utente
+    void chiediMostraLaDomandaELeggeLaRisposta()
+    {
         ByteArrayOutputStream uscita = new ByteArrayOutputStream();
         ConsoleView vista = creaVista("Marco\n", uscita);
         assertEquals("Marco", vista.chiedi("Come ti chiami? "));
@@ -47,7 +58,9 @@ class ConsoleViewTest {
     }
 
     @Test
-    void mostraGestisceLeLettereAccentate() {
+    //Verifica che i caratteri accentati vengano stampati correttamente
+    void mostraGestisceLeLettereAccentate()
+    {
         ByteArrayOutputStream uscita = new ByteArrayOutputStream();
         ConsoleView vista = creaVista("", uscita);
         vista.mostra("modalità");
