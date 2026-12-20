@@ -10,13 +10,16 @@ import java.util.List;
  * Controlla che il comando esista e che abbia l'argomento quando serve.
  * Se qualcosa non va lancia IllegalArgumentException con un messaggio chiaro.
  */
-public class CommandParser {
+public class CommandParser 
+{
 
     private static final List<String> COMANDI_VALIDI = Arrays.asList("muoviti", "esamina", "raccogli", "esci");
     private static final List<String> COMANDI_CON_ARGOMENTO_OBBLIGATORIO = Arrays.asList("muoviti", "raccogli");
 
-    public Comando interpreta(String testo) {
-        if (testo == null || testo.trim().isEmpty()) {
+    public Comando interpreta(String testo) 
+    {
+        if (testo == null || testo.trim().isEmpty()) 
+        {
             throw new IllegalArgumentException("Non hai scritto nessun comando. " + elencoComandi());
         }
 
@@ -25,25 +28,32 @@ public class CommandParser {
 
         String nome;
         String argomento;
-        if (posizioneSpazio == -1) {
+        
+        if (posizioneSpazio == -1) 
+        {
             nome = testoPulito.toLowerCase();
             argomento = "";
-        } else {
+        } 
+        else 
+        {
             nome = testoPulito.substring(0, posizioneSpazio).toLowerCase();
             argomento = testoPulito.substring(posizioneSpazio + 1).trim();
         }
 
-        if (!COMANDI_VALIDI.contains(nome)) {
+        if (!COMANDI_VALIDI.contains(nome)) 
+        {
             throw new IllegalArgumentException("Comando non riconosciuto: \"" + nome + "\". " + elencoComandi());
         }
-        if (COMANDI_CON_ARGOMENTO_OBBLIGATORIO.contains(nome) && argomento.isEmpty()) {
+        if (COMANDI_CON_ARGOMENTO_OBBLIGATORIO.contains(nome) && argomento.isEmpty()) 
+        {
             throw new IllegalArgumentException("Il comando \"" + nome + "\" vuole un argomento. Esempio: "
                     + nome + (nome.equals("muoviti") ? " Foresta" : " Razione di emergenza"));
         }
         return new Comando(nome, argomento);
     }
 
-    private String elencoComandi() {
+    private String elencoComandi() 
+    {
         return "Comandi disponibili: " + String.join(", ", COMANDI_VALIDI) + ".";
     }
 }
